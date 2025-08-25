@@ -1,0 +1,56 @@
+> Ready on http://0.0.0.0:3000
+> Socket.IO server running at ws://0.0.0.0:3000/api/socketio
+Error fetching transactions: Error [PrismaClientInitializationError]: 
+Invalid `prisma.transaction.findMany()` invocation:
+
+
+error: Environment variable not found: DATABASE_URL.
+  -->  schema.prisma:10
+   | 
+ 9 |   provider = "sqlite"
+10 |   url      = env("DATABASE_URL")
+   | 
+
+Validation Error Count: 1
+    at <unknown> (-->  schema.prisma:10)
+    at async l (.next/server/app/api/transactions/route.js:1:665) {
+  clientVersion: '6.13.0',
+  errorCode: undefined,
+  retryable: undefined
+}
+Error fetching categories: Error [PrismaClientInitializationError]: 
+Invalid `prisma.category.findMany()` invocation:
+
+
+error: Environment variable not found: DATABASE_URL.
+  -->  schema.prisma:10
+   | 
+ 9 |   provider = "sqlite"
+10 |   url      = env("DATABASE_URL")
+   | 
+
+Validation Error Count: 1
+    at <unknown> (-->  schema.prisma:10)
+    at async l (.next/server/app/api/categories/route.js:1:1087) {
+  clientVersion: '6.13.0',
+  errorCode: undefined,
+  retryable: undefined
+}
+Error fetching accounts: Error [PrismaClientInitializationError]: 
+Invalid `prisma.account.findMany()` invocation:
+
+
+error: Environment variable not found: DATABASE_URL.
+  -->  schema.prisma:10
+   | 
+ 9 |   provider = "sqlite"
+10 |   url      = env("DATABASE_URL")
+   | 
+
+Validation Error Count: 1
+    at <unknown> (-->  schema.prisma:10)
+    at async c (.next/server/app/api/accounts/route.js:1:512) {
+  clientVersion: '6.13.0',
+  errorCode: undefined,
+  retryable: undefined
+}

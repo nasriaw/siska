@@ -1,0 +1,92 @@
+[33m[nodemon] 3.1.10[39m
+[33m[nodemon] to restart at any time, enter `rs`[39m
+[33m[nodemon] watching path(s): server.ts src/**/*[39m
+[33m[nodemon] watching extensions: ts,tsx,js,jsx[39m
+[32m[nodemon] starting `npx tsx server.ts`[39m
+> Ready on http://0.0.0.0:3000
+> Socket.IO server running at ws://0.0.0.0:3000/api/socketio
+ ○ Compiling / ...
+ ✓ Compiled / in 14.9s (2048 modules)
+ GET / 200 in 20787ms
+ ○ Compiling /favicon.ico ...
+ ✓ Compiled /favicon.ico in 8.3s (1072 modules)
+ ○ Compiling /api/transactions ...
+ ✓ Compiled /api/transactions in 3.8s (2142 modules)
+Error fetching accounts: Error [PrismaClientInitializationError]: 
+Invalid `prisma.account.findMany()` invocation:
+
+
+error: Environment variable not found: DATABASE_URL.
+  -->  schema.prisma:10
+   | 
+ 9 |   provider = "sqlite"
+10 |   url      = env("DATABASE_URL")
+   | 
+
+Validation Error Count: 1
+    at <unknown> (-->  schema.prisma:10)
+    at async GET (src/app/api/accounts/route.ts:19:21)
+  17 |     }
+  18 |
+> 19 |     const accounts = await db.account.findMany({
+     |                     ^
+  20 |       where: whereClause,
+  21 |       include: {
+  22 |         children: true, {
+  clientVersion: '6.13.0',
+  errorCode: undefined,
+  retryable: undefined
+}
+Error fetching transactions: Error [PrismaClientInitializationError]: 
+Invalid `prisma.transaction.findMany()` invocation:
+
+
+error: Environment variable not found: DATABASE_URL.
+  -->  schema.prisma:10
+   | 
+ 9 |   provider = "sqlite"
+10 |   url      = env("DATABASE_URL")
+   | 
+
+Validation Error Count: 1
+    at <unknown> (-->  schema.prisma:10)
+    at async GET (src/app/api/transactions/route.ts:32:25)
+  30 |     }
+  31 |
+> 32 |     const transactions = await db.transaction.findMany({
+     |                         ^
+  33 |       where: { userId },
+  34 |       include: {
+  35 |         category: true, {
+  clientVersion: '6.13.0',
+  errorCode: undefined,
+  retryable: undefined
+}
+Error fetching categories: Error [PrismaClientInitializationError]: 
+Invalid `prisma.category.findMany()` invocation:
+
+
+error: Environment variable not found: DATABASE_URL.
+  -->  schema.prisma:10
+   | 
+ 9 |   provider = "sqlite"
+10 |   url      = env("DATABASE_URL")
+   | 
+
+Validation Error Count: 1
+    at <unknown> (-->  schema.prisma:10)
+    at async GET (src/app/api/categories/route.ts:30:23)
+  28 |     }
+  29 |
+> 30 |     const categories = await db.category.findMany({
+     |                       ^
+  31 |       where: { userId },
+  32 |       orderBy: { name: "asc" },
+  33 |     }) {
+  clientVersion: '6.13.0',
+  errorCode: undefined,
+  retryable: undefined
+}
+ GET /api/accounts?userId=user-1 500 in 8910ms
+ GET /api/transactions?userId=user-1 500 in 8913ms
+ GET /api/categories?userId=user-1 500 in 8911ms
